@@ -1,13 +1,24 @@
 // Classe Contato com inicial maiúscula (padrão de boas práticas)
 class Contato {
-    constructor(nome, email, telefone, tipoContato, mensagem) {
+    constructor(nome, email, telefone, tipoContato) {
         this.nome = nome;
         this.email = email;
         this.telefone = telefone;
         this.tipoContato = tipoContato;
-        this.mensagem = mensagem;
     }
 }
+
+document.addEventListener("DOMContentLoaded", function(){
+    const checkboxTermo = document.getElementById("consentimento");
+    const btnEnviar = document.getElementById("btnEnviar");
+    if(checkboxTermo && btnEnviar){
+        btnEnviar.disabled = true;
+
+        checkboxTermo.addEventListener("change", function(){
+            btnEnviar.disabled = !checkboxTermo.checked;
+        });
+    }
+});
 
 function Post(form) {
     // Instancia a classe capturando os valores do formulário
@@ -15,8 +26,7 @@ function Post(form) {
         form.elements["nome"].value,
         form.elements["email"].value,
         form.elements["telefone"].value,
-        form.elements["contato"].value,
-        form.elements["mensagem"].value
+        form.elements["contato"].value
     );
 
     // Executa a função de envio/validação
@@ -36,8 +46,7 @@ function Enviar(dados) {
         dados.nome.trim() === "" ||
         dados.email.trim() === "" ||
         dados.telefone.trim() === "" ||
-        dados.tipoContato.trim() === "" ||
-        dados.mensagem.trim() === ""
+        dados.tipoContato.trim() === ""
     ) {
         alert("Por favor, preencha todos os campos obrigatórios.");
         return false;
